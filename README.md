@@ -1,0 +1,43 @@
+# Pomodoro
+
+Un minuteur Pomodoro pour Windows, simple et configurable, pour réviser ou travailler sans se disperser.
+
+## Fonctionnalités
+
+- Cercle de progression, heure de fin affichée, temps restant dans la barre des tâches
+- Champ « Sur quoi je travaille maintenant ? » pour garder un objectif unique
+- Parking à pensées : noter une idée parasite pour l'oublier et y revenir en pause
+- Objectif quotidien avec barre de progression et temps total travaillé
+- Bouton +5 min pour ne pas casser le flow, bouton Passer, Reset, raccourci Espace
+- Préréglages (Classique 25/5, Démarrage doux 10/3, Court 15/5, Deep work 50/10)
+- Durées, nombre de cycles, objectif, volume du son, enchaînement automatique et premier plan réglables
+- Astuces à chaque phase (eau, étirements, respiration)
+
+## Utilisation
+
+Télécharger `Pomodoro.exe` dans la page Releases et le lancer. Aucune installation.
+
+Windows peut afficher un avertissement car l'exécutable n'est pas signé : « Informations complémentaires » puis « Exécuter quand même ».
+
+## Confidentialité
+
+L'application n'utilise pas le réseau. Ses données (réglages, statistiques, pensées) sont stockées uniquement dans `%APPDATA%\Pomodoro\data.json`.
+
+## Lancer depuis les sources
+
+```
+pip install customtkinter
+python pomodoro.py
+```
+
+## Construire l'exécutable
+
+```
+pip install pyinstaller
+python make_icon.py
+pyinstaller --noconfirm --onefile --noconsole --name Pomodoro --icon icon.ico --add-data "icon.ico;." --collect-all customtkinter pomodoro.py
+```
+
+## Licence
+
+MIT
