@@ -47,11 +47,15 @@ python pomodoro.py
 
 ## Construire l'exécutable
 
+La même commande fonctionne sous Windows et sous Linux (PyInstaller 6 ou plus récent). Chaque système produit son propre exécutable : `dist\Pomodoro.exe` sous Windows, `dist/Pomodoro` sous Linux.
+
 ```
-pip install pyinstaller
+pip install pyinstaller customtkinter pillow
 python make_icon.py
-pyinstaller --noconfirm --onefile --noconsole --name Pomodoro --icon icon.ico --add-data "icon.ico;." --collect-all customtkinter pomodoro.py
+pyinstaller --noconfirm --onefile --noconsole --name Pomodoro --icon icon.ico --add-data "icon.ico:." --collect-all customtkinter pomodoro.py
 ```
+
+Sous Linux, l'exécutable a aussi besoin du son via `aplay` (paquet `alsa-utils`).
 
 ## Licence
 
