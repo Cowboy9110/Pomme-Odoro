@@ -1,6 +1,6 @@
 # Pomodoro
 
-Un minuteur Pomodoro pour Windows, simple et configurable, pour réviser ou travailler sans se disperser.
+Un minuteur Pomodoro pour Windows et Linux, simple et configurable, pour réviser ou travailler sans se disperser.
 
 ## Fonctionnalités
 
@@ -15,13 +15,28 @@ Un minuteur Pomodoro pour Windows, simple et configurable, pour réviser ou trav
 
 ## Utilisation
 
+### Windows
+
 Télécharger `Pomodoro.exe` dans la page Releases et le lancer. Aucune installation.
 
 Windows peut afficher un avertissement car l'exécutable n'est pas signé : « Informations complémentaires » puis « Exécuter quand même ».
 
+### Linux (Debian, Ubuntu, Linux Mint…)
+
+```
+sudo apt install python3-tk python3-venv alsa-utils
+git clone https://github.com/Cowboy9110/Pomodoro.git
+cd Pomodoro
+python3 -m venv .venv
+.venv/bin/pip install customtkinter pillow
+.venv/bin/python pomodoro.py
+```
+
+Le son passe par `aplay` (paquet `alsa-utils`).
+
 ## Confidentialité
 
-L'application n'utilise pas le réseau. Ses données (réglages, statistiques, pensées) sont stockées uniquement dans `%APPDATA%\Pomodoro\data.json`.
+L'application n'utilise pas le réseau. Ses données (réglages, statistiques, pensées) sont stockées uniquement dans `%APPDATA%\Pomodoro\data.json` sous Windows, et dans `~/.local/share/Pomodoro/data.json` sous Linux.
 
 ## Lancer depuis les sources
 

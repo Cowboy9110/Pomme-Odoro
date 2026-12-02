@@ -7,13 +7,21 @@ import struct
 import sys
 import threading
 import time
+import subprocess
 import wave
-import winsound
+
+try:
+    import winsound
+except ImportError:  # Linux / macOS
+    winsound = None
 from datetime import datetime
 
 import customtkinter as ctk
 
-DIR = os.path.join(os.environ.get("APPDATA", "."), "Pomodoro")
+if os.name == "nt":
+    DIR = os.path.join(os.environ.get("APPDATA", "."), "Pomodoro")
+else:
+    DIR = os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "Pomodoro")
 FILE = os.path.join(DIR, "data.json")
 
 DEFAULTS = {"focus": 25, "short": 5, "long": 15, "cycles": 4, "goal": 8, "volume": 40, "auto": True, "sound": True, "top": False}
@@ -103,7 +111,11 @@ def play(notes, volume):
 
     def run():
         try:
-            winsound.PlaySound(tone_wav(notes, volume), winsound.SND_MEMORY)
+            wav = tone_wav(notes, volume)
+            if winsound:
+                winsound.PlaySound(wav, winsound.SND_MEMORY)
+            else:
+                subprocess.run(["aplay", "-q", "-"], input=wav, check=False)
         except Exception:
             pass
 
@@ -134,7 +146,12 @@ class App(ctk.CTk):
         self.minsize(400, 700)
         self.configure(fg_color=BG)
         try:
-            self.iconbitmap(resource("icon.ico"))
+            if os.name == "nt":
+                self.iconbitmap(resource("icon.ico"))
+            else:
+                from PIL import Image, ImageTk
+                self._icon = ImageTk.PhotoImage(Image.open(resource("icon.ico")).resize((64, 64)))
+                self.iconphoto(True, self._icon)
         except Exception:
             pass
         self.attributes("-topmost", self.cfg["top"])
