@@ -243,12 +243,13 @@ class App(ctk.CTk):
         label.configure(text=f"{text} : {self.cfg[key]}")
 
     def set_cfg(self, key, value):
+        changed = self.cfg[key] != value
         self.cfg[key] = value
         slider, label, text = self.sliders[key]
         slider.set(value)
         label.configure(text=f"{text} : {value}")
         save(self.data)
-        if not self.running and key in ("focus", "short", "long"):
+        if changed and not self.running and key == self.phase:
             self.load_phase()
         else:
             self.refresh_ui()
