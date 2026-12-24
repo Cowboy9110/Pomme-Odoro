@@ -353,7 +353,8 @@ class App(ctk.CTk):
         self.after(1500, lambda: self.attributes("-topmost", self.cfg["top"]))
 
     def refresh_stats(self):
-        today = self.data["stats"].get(datetime.now().date().isoformat(), {"sessions": 0, "minutes": 0})
+        self.stats_day = datetime.now().date().isoformat()
+        today = self.data["stats"].get(self.stats_day, {"sessions": 0, "minutes": 0})
         hours, minutes = divmod(today["minutes"], 60)
         goal = self.cfg["goal"]
         self.stats.configure(text=f"Aujourd'hui : {today['sessions']} / {goal} pomodoros · {hours} h {minutes:02d}")
@@ -395,6 +396,8 @@ class App(ctk.CTk):
             self.remaining = max(0, self.end - time.time())
             if self.remaining <= 0:
                 self.finish()
+        if self.stats_day != datetime.now().date().isoformat():
+            self.refresh_stats()
         self.draw()
         secs = int(self.remaining + 0.999)
         self.title(f"{secs // 60:02d}:{secs % 60:02d} · {PHASES[self.phase][0].capitalize()}" if self.running else "Pomodoro")
