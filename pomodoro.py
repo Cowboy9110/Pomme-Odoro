@@ -239,6 +239,8 @@ class App(ctk.CTk):
         s = ctk.CTkSlider(parent, from_=lo, to=hi, number_of_steps=hi - lo, command=lambda v: self.set_cfg(key, int(v)))
         s.set(self.cfg[key])
         s.pack(fill="x")
+        for event in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            s._canvas.unbind(event)
         self.sliders[key] = (s, label, text)
         label.configure(text=f"{text} : {self.cfg[key]}")
 
